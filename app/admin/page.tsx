@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { business } from "../../lib/business";
 
 type ServiceRequest = {
   id: number;
@@ -64,7 +65,7 @@ export default function AdminPage() {
       <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
         <form onSubmit={login} className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-xl">
           <h1 className="text-2xl font-bold">Admin Login</h1>
-          <p className="mt-1 text-sm text-slate-500">HomeCraft Pros dashboard</p>
+          <p className="mt-1 text-sm text-slate-500">{business.name} dashboard</p>
           <input
             type="email"
             required
@@ -98,7 +99,7 @@ export default function AdminPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Service Requests</h1>
-            <p className="text-slate-500">HomeCraft Pros admin dashboard</p>
+            <p className="text-slate-500">{business.name} admin dashboard</p>
           </div>
           <div className="flex gap-3">
             <button onClick={loadRequests} className="rounded-full border border-slate-200 bg-white px-5 py-2 font-semibold hover:border-blue-700">

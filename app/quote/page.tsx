@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { business } from "../../lib/business";
 
 const inputClass =
   "mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
@@ -13,7 +14,7 @@ export default function QuotePage() {
     phone: "",
     email: "",
     zip: "",
-    service: "Plumbing",
+    service: business.services[0].title,
     urgency: "This week",
     preferred_date: "",
     details: "",
@@ -66,7 +67,7 @@ export default function QuotePage() {
           </p>
           <p className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
             🚨 <b>Emergency?</b> Don&apos;t wait for a callback. Call us now at{" "}
-            <a href="tel:+15125550182" className="font-semibold underline">(512) 555-0182</a>. If you smell gas, leave
+            <a href={`tel:${business.phoneLink}`} className="font-semibold underline">{business.phone}</a>. If you smell gas, leave
             the house and call 911.
           </p>
 
@@ -90,10 +91,9 @@ export default function QuotePage() {
             <label className="text-sm font-medium text-slate-700">
               Service needed *
               <select value={form.service} onChange={(e) => update("service", e.target.value)} className={inputClass}>
-                <option>Plumbing</option>
-                <option>Heating & Cooling</option>
-                <option>Electrical</option>
-                <option>Carpentry & Woodwork</option>
+                {business.services.map((s) => (
+                  <option key={s.title}>{s.title}</option>
+                ))}
               </select>
             </label>
             <label className="text-sm font-medium text-slate-700">
@@ -128,7 +128,7 @@ export default function QuotePage() {
             </button>
             {status === "error" && (
               <p className="text-sm text-red-600 md:col-span-2">
-                Sorry, something went wrong. Please try again or call (512) 555-0182.
+                Sorry, something went wrong. Please try again or call {business.phone}.
               </p>
             )}
           </form>

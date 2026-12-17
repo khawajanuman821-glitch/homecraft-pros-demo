@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { business } from "@/lib/business";
 
 type ChatMessage = { role: "user" | "model"; parts: { text: string }[] };
 
@@ -31,7 +32,7 @@ export default function ChatWidget() {
     } catch {
       setMessages((current) => [
         ...current,
-        { role: "model", parts: [{ text: "Sorry, I can't connect right now. Please call us at (512) 555-0182." }] },
+        { role: "model", parts: [{ text: `Sorry, I can't connect right now. Please call us at ${business.phone}.` }] },
       ]);
     } finally {
       setLoading(false);
@@ -53,8 +54,8 @@ export default function ChatWidget() {
       {open && (
         <div className="fixed bottom-40 right-6 z-50 flex h-[460px] w-[350px] max-w-[90vw] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200">
           <div className="bg-blue-700 px-5 py-4 text-white">
-            <p className="font-bold">HomeCraft Assistant</p>
-            <p className="text-xs text-blue-100">Plumbing, HVAC, electrical & carpentry</p>
+            <p className="font-bold">{business.name} Assistant</p>
+            <p className="text-xs text-blue-100">{business.tagline}</p>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4 text-sm">

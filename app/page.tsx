@@ -1,31 +1,7 @@
 import Link from "next/link";
+import { business } from "@/lib/business";
 
-const services = [
-  {
-    icon: "🔧",
-    title: "Plumbing",
-    price: "from $150",
-    items: ["Drain unclogging", "Leak repair", "Toilets & faucets", "Water heaters"],
-  },
-  {
-    icon: "🌡️",
-    title: "Heating & Cooling",
-    price: "tune-up $129",
-    items: ["AC repair", "Furnace repair", "Seasonal tune-ups", "Smart thermostats"],
-  },
-  {
-    icon: "⚡",
-    title: "Electrical",
-    price: "from $120",
-    items: ["Outlets & switches", "Lights & ceiling fans", "EV chargers", "Panel upgrades"],
-  },
-  {
-    icon: "🪚",
-    title: "Carpentry & Woodwork",
-    price: "from $200",
-    items: ["Doors & frames", "Custom shelving", "Deck & fence repair", "Cabinet repair"],
-  },
-];
+const services = business.services;
 
 const reasons = [
   { icon: "🛡️", title: "Licensed & insured", text: "Every technician is licensed, background-checked and fully insured." },
@@ -45,8 +21,8 @@ export default function Home() {
     <main className="bg-white text-slate-900">
       {/* Emergency bar */}
       <div className="bg-amber-400 px-6 py-2 text-center text-sm font-semibold text-slate-900">
-        🚨 24/7 emergency plumbing, heating & electrical:{" "}
-        <a href="tel:+15125550182" className="underline">(512) 555-0182</a>
+        {business.emergencyBar}{" "}
+        <a href={`tel:${business.phoneLink}`} className="underline">{business.phone}</a>
       </div>
 
       {/* Navigation */}
@@ -54,7 +30,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 whitespace-nowrap text-lg font-bold md:text-xl">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-700 text-white">⌂</span>
-            HomeCraft Pros
+            {business.name}
           </Link>
           <div className="hidden gap-8 text-sm text-slate-600 md:flex">
             <a href="#services" className="hover:text-blue-700">Services</a>
@@ -73,25 +49,24 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2">
           <div>
             <span className="rounded-full bg-white/10 px-4 py-1 text-sm font-semibold text-amber-300 ring-1 ring-white/20">
-              Serving Austin, TX & nearby areas
+              {business.heroBadge}
             </span>
             <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-              One call fixes it all. <span className="text-amber-400">Plumbing, HVAC, electrical & carpentry.</span>
+              {business.heroTitle} <span className="text-amber-400">{business.heroHighlight}</span>
             </h1>
             <p className="mt-6 text-lg text-blue-100">
-              Licensed, insured technicians for every part of your home. Upfront prices, on-time arrivals
-              and a 1-year labor warranty.
+              {business.heroText}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/quote" className="rounded-full bg-amber-400 px-7 py-4 font-semibold text-slate-900 shadow-lg hover:bg-amber-300">
                 Request Service
               </Link>
-              <a href="tel:+15125550182" className="rounded-full border-2 border-white/30 px-7 py-4 font-semibold hover:border-amber-400">
-                📞 (512) 555-0182
+              <a href={`tel:${business.phoneLink}`} className="rounded-full border-2 border-white/30 px-7 py-4 font-semibold hover:border-amber-400">
+                📞 {business.phone}
               </a>
             </div>
             <div className="mt-10 flex gap-10 border-t border-white/15 pt-6 text-sm text-blue-200">
-              <div><p className="text-2xl font-bold text-white">4</p>trades, one team</div>
+              <div><p className="text-2xl font-bold text-white">{business.services.length}</p>services, one team</div>
               <div><p className="text-2xl font-bold text-white">24/7</p>emergencies</div>
               <div><p className="text-2xl font-bold text-white">1 yr</p>labor warranty</div>
             </div>
@@ -102,12 +77,7 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Popular jobs</p>
             <p className="mt-1 text-slate-500">Starting prices</p>
             <ul className="mt-6 divide-y divide-slate-100">
-              {[
-                ["🔧 Drain unclogging", "$150"],
-                ["🌡️ AC / furnace tune-up", "$129"],
-                ["⚡ Outlet or switch install", "$120"],
-                ["🪚 Door install or repair", "$250"],
-              ].map(([job, price]) => (
+              {business.popularJobs.map(([job, price]) => (
                 <li key={job} className="flex justify-between py-3">
                   <span className="text-slate-700">{job}</span>
                   <span className="font-bold">{price}</span>
@@ -115,7 +85,7 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-6 rounded-2xl bg-blue-50 p-4 text-sm text-blue-900">
-              💡 $89 diagnostic visit, <b>waived</b> when you book the repair
+              💡 {business.diagnosticFee}
             </div>
             <Link href="/quote" className="mt-6 block rounded-full bg-blue-700 py-3 text-center font-semibold text-white hover:bg-blue-800">
               Book a technician →
@@ -147,7 +117,7 @@ export default function Home() {
       {/* Why us */}
       <section id="why" className="bg-slate-50">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <p className="text-center text-sm font-semibold uppercase tracking-wide text-blue-700">Why HomeCraft Pros</p>
+          <p className="text-center text-sm font-semibold uppercase tracking-wide text-blue-700">Why {business.name}</p>
           <h2 className="mt-2 text-center text-4xl font-bold">Pros you can trust in your home</h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {reasons.map((r) => (
@@ -199,22 +169,23 @@ export default function Home() {
       <footer id="contact" className="border-t border-slate-100 bg-slate-50">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 text-sm text-slate-600 md:grid-cols-3">
           <div>
-            <p className="text-lg font-bold text-slate-900">HomeCraft Pros</p>
-            <p className="mt-2">Plumbing · Heating & Cooling · Electrical · Carpentry</p>
+            <p className="text-lg font-bold text-slate-900">{business.name}</p>
+            <p className="mt-2">{business.tagline}</p>
           </div>
           <div>
             <p className="font-semibold text-slate-900">Contact</p>
-            <p className="mt-2">📞 (512) 555-0182</p>
-            <p>📍 Austin, Round Rock, Cedar Park, Pflugerville & Georgetown</p>
+            <p className="mt-2">📞 {business.phone}</p>
+            <p>📍 {business.serviceArea}</p>
           </div>
           <div>
             <p className="font-semibold text-slate-900">Hours</p>
-            <p className="mt-2">Mon – Sat: 7:00 AM – 7:00 PM</p>
+            <p className="mt-2">{business.hours}</p>
             <p>Emergencies: 24/7</p>
           </div>
         </div>
         <p className="border-t border-slate-200 py-5 text-center text-xs text-slate-400">
-          © 2026 HomeCraft Pros · Demo website built by Khawaja Numan · Not a real business
+          © 2026 {business.name}
+          {business.isDemo && " · Demo website built by Khawaja Numan · Not a real business"}
         </p>
       </footer>
     </main>

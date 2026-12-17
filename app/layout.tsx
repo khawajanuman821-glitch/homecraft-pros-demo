@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ChatWidget from "./components/ChatWidget";
+import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "HomeCraft Pros | Plumbing, HVAC, Electrical & Carpentry in Austin",
-  description: "Licensed plumbing, heating & cooling, electrical and carpentry services in Austin, TX. 24/7 emergency service.",
+  title: `${business.name} | ${business.services.map((s) => s.title).join(", ")} in ${business.city}`,
+  description: `${business.heroText} Serving ${business.serviceArea}.`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
