@@ -53,3 +53,31 @@ export async function sendBookingAlert(b: BookingAlert) {
     console.error("Alert email failed:", err);
   }
 }
+
+// Sends a new booking to an n8n workflow (Google Sheets + AI follow-up email).
+// Needs N8N_WEBHOOK_URL on Vercel (the n8n Webhook's *Production* URL).
+// If it's missing or n8n is down, the booking still saves normally.
+export type N8nBooking = {
+  name: string;
+  phone: string;
+  email: string;
+  service: string;
+  problem: string;
+  date: string;
+};
+
+export async function sendToN8n(b: N8nBooking) {
+  const url = process.env.N8N_WEBHOOK_URL;
+  if (!url) return;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(b),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error("n8n webhook failed:", res.status);
+  } catch (err) {
+    console.error("n8n webhook failed:", err);
+  }
+}

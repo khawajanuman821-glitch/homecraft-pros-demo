@@ -1,5 +1,5 @@
 import { supabase } from "../../../lib/supabase";
-import { sendBookingAlert } from "../../../lib/notify";
+import { sendBookingAlert, sendToN8n } from "../../../lib/notify";
 
 // The website's "Request Service" form sends its data here.
 // We save it to Supabase, then email the owner an alert.
@@ -42,6 +42,18 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join("\n"),
   });
+
+  // Customer gave an email: start the n8n follow-up (Google Sheet + AI email)
+  if (row.email) {
+    await sendToN8n({
+      name: row.name,
+      phone: row.phone,
+      email: row.email,
+      service: row.service,
+      problem: row.details,
+      date: row.preferred_date ?? "",
+    });
+  }
 
   return Response.json({ ok: true });
 }
