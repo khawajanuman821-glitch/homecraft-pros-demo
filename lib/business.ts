@@ -17,6 +17,16 @@ export const business = {
   diagnosticFee: "$89 diagnostic visit, waived when you book the repair",
   warranty: "1-year labor warranty",
 
+  // ---- Appointment booking (used by the AI phone receptionist + Google Calendar) ----
+  booking: {
+    timeZone: "America/Chicago", // the business's time zone (Austin = Central Time)
+    days: [1, 2, 3, 4, 5, 6], // 0 = Sunday ... 6 = Saturday
+    startHour: 8, // first appointment starts at 8:00 AM
+    endHour: 18, // last appointment must end by 6:00 PM
+    slotMinutes: 120, // each appointment window is 2 hours
+    daysAhead: 7, // how far ahead callers can book
+  },
+
   // Set to false for a real client (removes "Demo… Not a real business")
   isDemo: true,
 
