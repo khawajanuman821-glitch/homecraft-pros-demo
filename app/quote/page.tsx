@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { supabase } from "../../lib/supabase";
 import { business } from "../../lib/business";
 
 const inputClass =
@@ -29,12 +28,14 @@ export default function QuotePage() {
     event.preventDefault();
     setStatus("saving");
 
-    const { error } = await supabase.from("service_requests").insert({
-      ...form,
-      preferred_date: form.preferred_date || null,
-    });
+    // Saves the request and emails the owner (see app/api/request/route.ts)
+    const res = await fetch("/api/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    }).catch(() => null);
 
-    setStatus(error ? "error" : "sent");
+    setStatus(res?.ok ? "sent" : "error");
   }
 
   if (status === "sent") {

@@ -1,5 +1,6 @@
 import { supabase } from "../../../lib/supabase";
 import { business } from "../../../lib/business";
+import { sendBookingAlert } from "../../../lib/notify";
 
 // Vapi calls this route when the voice agent uses the "save_booking" tool.
 // It saves the caller's booking into the same "service_requests" table
@@ -67,25 +68,29 @@ async function saveBooking(a: BookingArgs): Promise<string> {
 
   const zip = (a.address ?? "").match(/\b\d{5}\b/)?.[0] ?? "";
 
+  const urgency = a.urgent ? "Today (urgent)" : "This week";
+  const details = [
+    "📞 Booked by AI phone receptionist",
+    `Problem: ${a.problem ?? "-"}`,
+    `Address: ${a.address ?? "-"}`,
+    `Preferred time: ${a.preferred_time ?? "-"}`,
+  ].join("\n");
+
   const { error } = await supabase.from("service_requests").insert({
     name: a.name,
     phone: a.phone,
     email: null,
     zip,
     service,
-    urgency: a.urgent ? "Today (urgent)" : "This week",
+    urgency,
     preferred_date: null,
-    details: [
-      "📞 Booked by AI phone receptionist",
-      `Problem: ${a.problem ?? "-"}`,
-      `Address: ${a.address ?? "-"}`,
-      `Preferred time: ${a.preferred_time ?? "-"}`,
-    ].join("\n"),
+    details,
   });
 
   if (error) {
     console.error("Vapi booking save failed:", error.message);
     return "The booking could not be saved. Tell the caller a team member will call them back.";
   }
+  await sendBookingAlert({ source: "AI phone call", name: a.name, phone: a.phone, service, urgency, details });
   return "Booking saved. Tell the caller the team will call to confirm the appointment.";
 }
