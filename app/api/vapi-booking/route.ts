@@ -36,8 +36,12 @@ export async function POST(request: Request) {
     calls.push({ id: c.id, args: parseArgs(c.function?.arguments ?? c.arguments) });
   }
 
+  // Vapi can list the same tool call twice (in both lists), so handle each id only once
+  const seen = new Set<string>();
   const results = [];
   for (const call of calls) {
+    if (seen.has(call.id)) continue;
+    seen.add(call.id);
     results.push({ toolCallId: call.id, result: await saveBooking(call.args) });
   }
 

@@ -27,8 +27,12 @@ export async function POST(request: Request) {
     calls.push({ id: c.id, name: c.function?.name ?? t.name, args: parse(c.function?.arguments ?? c.arguments) });
   }
 
+  // Vapi can list the same tool call twice (in both lists), so handle each id only once
+  const seen = new Set<string>();
   const results = [];
   for (const call of calls) {
+    if (seen.has(call.id)) continue;
+    seen.add(call.id);
     let result: string;
     try {
       if (!calendarConfigured()) result = "Online booking is not available. Take the caller's details with save_booking instead.";
